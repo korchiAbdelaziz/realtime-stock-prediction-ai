@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stock Prediction AI</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e8eefc;display:grid;place-items:center;min-height:100vh;margin:0}
+.card{background:#131c30;padding:32px;border-radius:20px;min-width:340px} .big{font-size:44px;font-weight:800}
+.up{color:#4ade80}.down{color:#f87171} input,button{padding:10px;border-radius:10px;border:0}</style></head>
+<body><div class="card"><h1>Real-Time Stock Prediction</h1>
+<input id="s" value="AAPL"><button onclick="connect()">Watch live</button>
+<p>Price</p><div class="big" id="price">—</div><p>Next-step prediction</p>
+<div class="big" id="pred">—</div><p id="meta"></p></div>
+<script>let ws;function connect(){ws&&ws.close();const s=document.getElementById('s').value;
+ws=new WebSocket(`ws://${location.host}/ws/${s}`);ws.onmessage=e=>{const d=JSON.parse(e.data);
+price.textContent='$'+d.price;pred.textContent='$'+d.prediction;pred.className='big '+d.direction;
+meta.textContent=`${d.symbol} · source: ${d.source} · MA10 $${d.moving_average_10}`}}connect()</script>
+</body></html>

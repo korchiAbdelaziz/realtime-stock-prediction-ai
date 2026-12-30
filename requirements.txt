@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+# Optional, for LSTM training:
+# tensorflow
