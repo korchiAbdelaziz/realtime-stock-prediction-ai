@@ -1,5 +1,8 @@
 # Real-Time Stock Prediction AI Assistant
 
+![Real-Time Stock Prediction dashboard](assets/dashboard.webp)
+
+
 An online AI assistant that retrieves **live market data from the Yahoo Finance API**,
 analyses price sequences with an **LSTM model design**, and streams the current
 price and next-step prediction to a live dashboard through **WebSockets**.
